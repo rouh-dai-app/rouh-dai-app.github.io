@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روح وضي — تطبيق المصحف الشريف: تحميل مباشر</title>
+<meta name="description" content="تطبيق روح وضي: مصحف المدينة النبوية وقراءة وتلاوات ومواقيت في مكان واحد، تحميل مباشر للأندرويد.">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #04160f;
+    color: #e9f2ea;
+    -webkit-text-size-adjust: 100%;
+}
+.rw-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+    background: linear-gradient(180deg, #06231a 0%, #051c15 60%, #04160f 100%);
+    min-height: 100vh;
+}
+@media (min-width: 768px) { .rw-page { padding: 32px 32px 40px; } }
+
+/* hero */
+.rw-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 6px 0 16px;
+    padding: 34px 20px 26px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #f3e9c8;
+    background:
+        radial-gradient(1200px 500px at 50% -180px, #155c40 0%, rgba(21, 92, 64, 0) 60%),
+        linear-gradient(168deg, #0a3627 0%, #07271d 55%, #051c15 100%);
+    border: 1px solid #14503a;
+}
+.rw-moon {
+    position: absolute;
+    inset-inline-start: 26px;
+    top: 26px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 11px 6px 0 0 #e8c86a;
+    opacity: 0.9;
+    transform: rotate(-18deg);
+}
+.rw-star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f6de9a;
+    box-shadow: 0 0 8px 2px rgba(246, 222, 154, 0.75);
+    animation: rw-twinkle 3.2s ease-in-out infinite;
+}
+.rw-star1 { inset-inline-end: 42px; top: 34px; }
+.rw-star2 { inset-inline-end: 84px; top: 88px; width: 4px; height: 4px; animation-delay: 1.1s; }
+.rw-star3 { inset-inline-start: 96px; top: 108px; width: 3px; height: 3px; animation-delay: 2s; }
+@keyframes rw-twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+.rw-icon {
+    width: 108px;
+    height: 108px;
+    border-radius: 26px;
+    border: 2px solid rgba(232, 200, 106, 0.85);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.45), 0 0 30px rgba(232, 200, 106, 0.25);
+    object-fit: cover;
+}
+.rw-name {
+    position: relative;
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #e8c86a;
+    text-shadow: 0 2px 14px rgba(232, 200, 106, 0.35);
+}
+.rw-orbit {
+    position: absolute;
+    inset-inline-end: -16px;
+    top: 2px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f6de9a;
+    box-shadow: 0 0 10px 3px rgba(246, 222, 154, 0.8);
+    animation: rw-orbit-drop 2.8s ease-in-out infinite;
+}
+@keyframes rw-orbit-drop {
+    0%, 100% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(-10px, 12px) scale(0.7); opacity: 0.55; }
+}
+.rw-tag { margin-top: 6px; font-size: 14px; color: #cfe3d3; }
+.rw-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.rw-chip {
+    font-size: 12px;
+    color: #e8c86a;
+    border: 1px solid rgba(232, 200, 106, 0.45);
+    background: rgba(232, 200, 106, 0.1);
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+
+/* download button */
+a.rw-dl {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.4;
+    text-align: center;
+    margin: 20px auto 0;
+    width: 100%;
+    max-width: 340px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #f4d97e 0%, #e0b94e 100%);
+    color: #3a2c05;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(120, 90, 20, 0.35);
+    box-shadow: 0 8px 24px rgba(224, 185, 78, 0.35), 0 2px 0 rgba(0,0,0,0.15);
+}
+a.rw-dl:active { transform: translateY(1px); }
+.rw-dl-sub { margin-top: 4px; font-size: 12px; font-weight: 400; color: #5c4710; }
+.rw-opened-note {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #e8c86a;
+    background: rgba(232, 200, 106, 0.12);
+    border: 1px solid rgba(232, 200, 106, 0.35);
+    border-radius: 10px;
+    padding: 8px 12px;
+    max-width: 340px;
+}
+
+/* callout */
+.rw-callout {
+    background: #f8f3e8;
+    color: #4a3b2a;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 14px 0 6px;
+    font-size: 13.5px;
+    line-height: 1.9;
+}
+.rw-callout-title { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; color: #3a2f20; }
+.rw-callout b { color: #2e2517; }
+
+/* sections */
+.rw-section { margin-top: 30px; }
+.rw-kicker {
+    display: inline-block;
+    font-size: 12px;
+    color: #e8c86a;
+    border: 1px solid rgba(232, 200, 106, 0.45);
+    background: rgba(232, 200, 106, 0.1);
+    border-radius: 999px;
+    padding: 4px 12px;
+}
+.rw-h2 { margin: 10px 0 0; font-size: 24px; font-weight: 800; color: #f3e9c8; }
+.rw-lead { margin: 8px 0 0; font-size: 14px; line-height: 1.9; color: #9dbfae; }
+
+/* carousel */
+.rw-car { position: relative; margin-top: 16px; }
+.rw-car-view { position: relative; overflow: hidden; border-radius: 20px; }
+.rw-car-track { display: flex; transition: transform 0.35s ease; }
+.rw-car-slide { flex: 0 0 100%; display: flex; justify-content: center; padding: 6px 0; }
+.rw-car-slide img {
+    width: min(72%, 270px);
+    border-radius: 22px;
+    border: 3px solid #1c5c42;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.rw-car-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #1c5c42;
+    background: rgba(6, 35, 26, 0.85);
+    color: #e8c86a;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.rw-car-next { inset-inline-start: 8px; }
+.rw-car-prev { inset-inline-end: 8px; }
+.rw-car-dots { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.rw-car-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #2c5c47;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+.rw-car-dot[aria-current="true"] { background: #e8c86a; width: 22px; }
+
+/* feature cards */
+.rw-feat-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+@media (min-width: 640px) { .rw-feat-grid { grid-template-columns: 1fr 1fr; } }
+.rw-feat { background: #0c3527; border: 1px solid #14503a; border-radius: 16px; padding: 16px; }
+.rw-feat-ic {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(232, 200, 106, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+.rw-feat h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #f3e9c8; }
+.rw-feat p { margin: 0; font-size: 13.5px; line-height: 1.9; color: #b8d2c2; }
+
+/* steps */
+.rw-steps { display: grid; gap: 12px; margin-top: 16px; }
+.rw-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #0c3527;
+    border: 1px solid #14503a;
+    border-radius: 16px;
+    padding: 16px;
+}
+.rw-step-n {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f4d97e 0%, #e0b94e 100%);
+    color: #3a2c05;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rw-step h3 { margin: 4px 0 4px; font-size: 15.5px; font-weight: 700; color: #f3e9c8; }
+.rw-step p { margin: 0; font-size: 13.5px; line-height: 1.9; color: #b8d2c2; }
+
+/* faq */
+.rw-faq { display: grid; gap: 10px; margin-top: 16px; }
+.rw-faq-item { background: #0c3527; border: 1px solid #14503a; border-radius: 14px; overflow: hidden; }
+.rw-faq-q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: none;
+    border: none;
+    color: #f3e9c8;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+    min-height: 44px;
+    font-family: inherit;
+}
+.rw-faq-sign { color: #e8c86a; font-size: 20px; font-weight: 400; }
+.rw-faq-a { padding: 0 16px 14px; font-size: 13.5px; line-height: 1.9; color: #b8d2c2; }
+
+/* final block */
+.rw-final {
+    margin-top: 36px;
+    border-radius: 20px;
+    border: 1px solid rgba(232, 200, 106, 0.4);
+    background:
+        radial-gradient(800px 300px at 50% -140px, #155c40 0%, rgba(21, 92, 64, 0) 65%),
+        linear-gradient(168deg, #0a3627 0%, #062316 100%);
+    text-align: center;
+    padding: 28px 20px 24px;
+}
+.rw-final-name { font-size: 22px; font-weight: 700; color: #f3e9c8; }
+.rw-final-meta { margin-top: 6px; font-size: 12.5px; color: #9dbfae; }
+.rw-dua { margin-top: 18px; font-size: 15px; color: #e8c86a; }
+
+/* footer */
+.rw-footer { margin-top: 28px; border-top: 1px solid #14503a; padding-top: 18px; text-align: center; }
+.rw-footer-name { font-size: 16px; font-weight: 700; color: #e8c86a; }
+.rw-footer p { margin: 8px auto 0; max-width: 520px; font-size: 12.5px; line-height: 1.9; color: #9dbfae; }
+.rw-footer-note { margin-top: 10px; font-size: 12px; color: #6f8f7f; }
+</style>
+</head>
+<body>
+<div class="rw-page">
+
+    <div class="rw-hero">
+        <span class="rw-moon" aria-hidden="true"></span>
+        <span class="rw-star rw-star1" aria-hidden="true"></span>
+        <span class="rw-star rw-star2" aria-hidden="true"></span>
+        <span class="rw-star rw-star3" aria-hidden="true"></span>
+        <img class="rw-icon" src="mushaf-icon.jpg" alt="أيقونة تطبيق روح وضي: صورة روح وضي ممسكتين بالمصحف">
+        <div class="rw-name">روح وضي<span class="rw-orbit" aria-hidden="true"></span></div>
+        <div class="rw-tag">مصحف المدينة النبوية • تلاوات • مواقيت الصلاة • قصص الأنبياء</div>
+        <div class="rw-chips">
+            <span class="rw-chip">مجاني</span>
+            <span class="rw-chip">أندرويد 7 أو أحدث</span>
+            <span class="rw-chip">حوالي ١٢٣ ميجابايت</span>
+            <span class="rw-chip">إصدار 1.64</span>
+        </div>
+        <a class="rw-dl" href="https://github.com/rouh-dia-app/rouh-dia/releases/download/v1.64/Rouh-Dia.apk" data-dl>
+            تحميل التطبيق
+            <span class="rw-dl-sub">الإصدار 1.64 • الحجم حوالي ١٢٣ ميجابايت • مجاني بالكامل</span>
+        </a>
+        <div class="rw-opened-note" id="openedNote" hidden>الملف Rouh-Dia.apk بينزل في تبويب جديد، افتحه بعد ما يخلص عشان يتثبّت</div>
+    </div>
+
+    <div class="rw-callout">
+        <div class="rw-callout-title">مهم قبل التحميل</div>
+        افتح هذه الصفحة في متصفح <b>Chrome</b> على الموبايل (وليس داخل واتساب)، ثم اضغط زر التحميل. سيصلك الملف جاهزًا باسم <b>Rouh-Dia.apk</b>، افتحه كما هو ليُثبَّت مباشرة.
+    </div>
+
+    <div class="rw-section">
+        <div class="rw-kicker">لقطات الشاشة</div>
+        <h2 class="rw-h2">شوف التطبيق من جوه</h2>
+        <div class="rw-car">
+            <div class="rw-car-view" id="carView">
+                <div class="rw-car-track" id="carTrack">
+                    <div class="rw-car-slide"><img src="home.jpg" alt="الشاشة الرئيسية: صورة روح وضي وأيقونات الأقسام"></div>
+                    <div class="rw-car-slide"><img src="mushaf-page.png" alt="صفحة من المصحف: سورة محمد بنفس ترتيب مصحف المدينة المطبوع"></div>
+                    <div class="rw-car-slide"><img src="prayer.jpg" alt="مواقيت الصلاة والأذان مع العد التنازلي للصلاة القادمة"></div>
+                    <div class="rw-car-slide"><img src="calm.png" alt="وضع التلاوات الهادئة بخلفية طبيعة متحركة"></div>
+                    <div class="rw-car-slide"><img src="reels.jpg" alt="مكتبة الريلز: فيديوهات الآيات الجاهزة للمشاركة"></div>
+                </div>
+                <button type="button" class="rw-car-arrow rw-car-next" aria-label="التالي" id="carNext">‹</button>
+                <button type="button" class="rw-car-arrow rw-car-prev" aria-label="السابق" id="carPrev">›</button>
+            </div>
+            <div class="rw-car-dots" id="carDots"></div>
+        </div>
+    </div>
+
+    <div class="rw-section">
+        <div class="rw-kicker">المميزات</div>
+        <h2 class="rw-h2">كل ما يحتاجه المسلم في تطبيق واحد</h2>
+        <p class="rw-lead">من المصحف إلى التلاوات والمواقيت وقصص الأنبياء، جمعنا كل ما تحتاجه يوميًا في روح وضي بواجهة عربية بسيطة.</p>
+        <div class="rw-feat-grid">
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">📚</div><h3>المصحف كاملًا</h3><p>٦٠٤ صفحات بنفس ترتيب مصحف المدينة المطبوع وعلامات وقفه، مراجعة حرفًا حرفًا. تقليب بالسحب، وبحث، وعلامات، ووضع ليلي، وكل ذلك يعمل بدون إنترنت.</p></div>
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">🎧</div><h3>التلاوات</h3><p>أكثر من ١٧٠ قارئًا بأعلى جودة متاحة، مع تنزيل السور، ومعادل صوتي، ومتابعة تظلّل الآية مع الصوت، ووضع تلاوات هادئة على خلفية طبيعة بمؤقت نوم.</p></div>
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">🕰</div><h3>مواقيت الصلاة والأذان</h3><p>مواقيت بموقعك عبر GPS أو الخريطة، وأذان لكل صلاة بصوتك أو بملف من الموبايل، وإيقاف الأذان بزر الصوت أو بقلب الهاتف، وبوصلة قبلة دقيقة.</p></div>
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">📚</div><h3>قصص الأنبياء</h3><p>١١ نبيًا برسومات معبّرة بدون تصوير الوجوه، بمصادر موثوقة (القرآن وابن كثير والأحاديث الصحيحة)، وصندوق «لنتعلم» موجه للأطفال قبل الكبار.</p></div>
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">🎬</div><h3>الريلز</h3><p>حوّل أي آيات (حتى ١٥ آية) إلى فيديو بصوت قارئ من اختيارك، بإطار ذهبي وموجة صوتية متحركة وجودة حتى 4K، ومكتبة لإدارة فيديوهاتك ومشاركتها.</p></div>
+            <div class="rw-feat"><div class="rw-feat-ic" aria-hidden="true">🌜</div><h3>أدوات المسلم والرقية</h3><p>القاعدة النورانية، والصلاة والوضوء بالصور، ومكتبة حديث وأذكار بدون إنترنت، ومسبحة وحاسبة زكاة، والرقية الشرعية كاملة بصوت العفاسي مضمّنة.</p></div>
+        </div>
+    </div>
+
+    <div class="rw-section">
+        <div class="rw-kicker">طريقة التثبيت</div>
+        <h2 class="rw-h2">يثبت في ٣ خطوات</h2>
+        <p class="rw-lead">لا تحتاج حسابًا ولا تسجيلًا، فقط حمّل الملف وثبّته وابدأ الاستخدام.</p>
+        <div class="rw-steps">
+            <div class="rw-step"><span class="rw-step-n">١</span><div><h3>حمّل الملف</h3><p>افتح الصفحة في Chrome واضغط زر التحميل وانتظر اكتمال الملف.</p></div></div>
+            <div class="rw-step"><span class="rw-step-n">٢</span><div><h3>اسمح بالتثبيت</h3><p>افتح الملف Rouh-Dia.apk، وعند السؤال اسمح بـ«التثبيت من هذا المصدر» مرة واحدة فقط.</p></div></div>
+            <div class="rw-step"><span class="rw-step-n">٣</span><div><h3>ثبّت وابدأ</h3><p>اضغط «تثبيت». لو عندك نسخة سابقة ستُحدَّث بنفس بياناتك، وستجد التطبيق بأيقونة روح وضي على شاشتك.</p></div></div>
+        </div>
+    </div>
+
+    <div class="rw-section">
+        <div class="rw-kicker">الأسئلة الشائعة</div>
+        <h2 class="rw-h2">عندك سؤال؟ لدينا الإجابة</h2>
+        <div class="rw-faq" id="faq">
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>هل التطبيق مجاني؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>نعم، مجاني بالكامل: بدون إعلانات، وبدون حسابات، وبدون أي اشتراكات.</div></div>
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>هل يعمل بدون إنترنت؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>المصحف والبحث والأذكار والحديث والرقية الشرعية يعملون بدون إنترنت بعد التثبيت. التلاوات تحتاج إنترنت عند أول استماع، ويمكنك تنزيل أي سورة لتسمعها لاحقًا بدون إنترنت.</div></div>
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>لماذا يظهر تحذير عند التثبيت؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>لأن التطبيق ملف APK يُثبَّت مباشرة ولا توجد نسخة منه على Google Play حاليًا، فيعرض Chrome تحذيره المعتاد لأي تطبيق من خارج المتجر. اختر «تنزيل على أي حال» ثم اسمح بالتثبيت من هذا المصدر مرة واحدة.</div></div>
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>هل تضيع بياناتي وعلاماتي عند التحديث؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>لا. النسخة الجديدة تُثبَّت فوق القديمة مباشرة وتحتفظ بكل بياناتك وعلاماتك ومفضلتك.</div></div>
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>كيف أحصل على التحديثات الجديدة؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>النسخ الحديثة تتحدث من داخل التطبيق نفسه: من القائمة اختر «تحديث التطبيق». وإن كانت نسختك قديمة لا يوجد بها التحديث الداخلي، حمّل أحدث نسخة من هذه الصفحة مرة واحدة.</div></div>
+            <div class="rw-faq-item"><button type="button" class="rw-faq-q" aria-expanded="false"><span>ما متطلبات التشغيل؟</span><span class="rw-faq-sign">+</span></button><div class="rw-faq-a" hidden>أي هاتف أندرويد 7 أو أحدث. حجم التطبيق حوالي ١٢٣ ميجابايت، والأفضل تحميله على واي فاي.</div></div>
+        </div>
+    </div>
+
+    <div class="rw-final">
+        <div class="rw-final-name">جاهز لتجربة روح وضي؟</div>
+        <div class="rw-final-meta">الإصدار 1.64 • حوالي ١٢٣ ميجابايت • متوافق مع أندرويد 7 وأحدث</div>
+        <a class="rw-dl" href="https://github.com/rouh-dia-app/rouh-dia/releases/download/v1.64/Rouh-Dia.apk" data-dl>تحميل التطبيق</a>
+        <div class="rw-dua">رَبِّ اجْعَلْهُمَا مِنَ الصَّالِحِينَ</div>
+    </div>
+
+    <div class="rw-footer">
+        <div class="rw-footer-name">روح وضي</div>
+        <p>تطبيق مصحف المدينة النبوية للأندرويد: القراءة والتلاوات والمواقيت في مكان واحد. تخطيط الصفحات وخطوطها من بيانات مجمع الملك فهد لطباعة المصحف الشريف دون تعديل، والتلاوات من mp3quran.net و way2quran.com.</p>
+        <div class="rw-footer-note">لا يُطلب أي دفع أو تسجيل داخل التطبيق.</div>
+    </div>
+
+</div>
+
+<script>
+(function () {
+    var APK_URL = 'https://github.com/rouh-dia-app/rouh-dia/releases/download/v1.64/Rouh-Dia.apk';
+
+    // download: open in a new tab so the browser handles the APK attachment
+    var note = document.getElementById('openedNote');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'), function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.open(APK_URL, '_blank');
+            if (note) note.hidden = false;
+        });
+    });
+
+    // best effort auto-start, same as the old page
+    setTimeout(function () { window.open(APK_URL, '_blank'); }, 800);
+
+    // carousel
+    var track = document.getElementById('carTrack');
+    var view = document.getElementById('carView');
+    var dotsBox = document.getElementById('carDots');
+    var slides = track.children.length;
+    var i = 0;
+    var dots = [];
+    function render() {
+        track.style.transform = 'translateX(' + (i * 100) + '%)';
+        dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    function go(k) { i = ((k % slides) + slides) % slides; render(); }
+    for (var k = 0; k < slides; k++) {
+        (function (k) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'rw-car-dot';
+            d.setAttribute('aria-label', 'لقطة ' + (k + 1));
+            d.addEventListener('click', function () { go(k); });
+            dotsBox.appendChild(d);
+            dots.push(d);
+        })(k);
+    }
+    document.getElementById('carNext').addEventListener('click', function () { go(i + 1); });
+    document.getElementById('carPrev').addEventListener('click', function () { go(i - 1); });
+    var touchX = 0;
+    view.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (dx < -40) go(i + 1);
+        else if (dx > 40) go(i - 1);
+    }, { passive: true });
+    setInterval(function () { go(i + 1); }, 4500);
+    render();
+
+    // FAQ accordion (one open at a time)
+    var items = document.querySelectorAll('#faq .rw-faq-item');
+    Array.prototype.forEach.call(items, function (item) {
+        var btn = item.querySelector('.rw-faq-q');
+        var ans = item.querySelector('.rw-faq-a');
+        var sign = item.querySelector('.rw-faq-sign');
+        btn.addEventListener('click', function () {
+            var isOpen = !ans.hidden;
+            Array.prototype.forEach.call(items, function (it) {
+                it.querySelector('.rw-faq-a').hidden = true;
+                it.querySelector('.rw-faq-q').setAttribute('aria-expanded', 'false');
+                it.querySelector('.rw-faq-sign').textContent = '+';
+            });
+            if (!isOpen) {
+                ans.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                sign.textContent = '−';
+            }
+        });
+    });
+})();
+</script>
+</body>
+</html>
